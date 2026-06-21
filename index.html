@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Arrows</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Home / menu screen -->
+      <div id="screen-menu" class="screen">
+        <div class="menu-body">
+          <div class="logo-block">
+            <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3 L21 20 L12 15 L3 20 Z" fill="currentColor" />
+            </svg>
+            <h1 class="logo-title">Arrows</h1>
+          </div>
+
+          <div class="menu-level-picker">
+            <span id="menu-level-label" class="menu-level-text">Level 1</span>
+            <button type="button" id="btn-level-next" class="nav-circle" aria-label="Next level">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <path
+                  d="M9 6l6 6-6 6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-footer">
+          <button type="button" id="btn-play" class="btn-play">Play</button>
+          <div class="footer-pill" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Gameplay screen -->
+      <div id="screen-game" class="screen screen-hidden">
+        <header class="game-header">
+          <button type="button" id="btn-back" class="back-btn" aria-label="Back">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path
+                d="M15 6l-6 6 6 6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+
+          <div class="game-header-center">
+            <span id="level-label" class="level-label">Level 1</span>
+            <div id="hearts" class="hearts" aria-label="Lives"></div>
+          </div>
+
+          <div class="header-spacer" aria-hidden="true"></div>
+        </header>
+
+        <main class="game-area">
+          <canvas id="game-canvas"></canvas>
+        </main>
+
+        <div class="game-footer">
+          <div class="footer-pill" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause / options (from back button) -->
+    <div id="overlay-pause" class="overlay overlay-hidden">
+      <div class="sheet">
+        <button type="button" id="btn-resume" class="sheet-btn sheet-btn-primary">Resume</button>
+        <button type="button" id="btn-hint" class="sheet-btn">Hint</button>
+        <button type="button" id="btn-restart" class="sheet-btn">Restart Level</button>
+        <button type="button" id="btn-level-select" class="sheet-btn">Level Select</button>
+        <button type="button" id="btn-home" class="sheet-btn sheet-btn-muted">Main Menu</button>
+      </div>
+    </div>
+
+    <div id="overlay-level-select" class="overlay overlay-hidden">
+      <div class="sheet sheet-wide">
+        <h2 class="sheet-title">Select Level</h2>
+        <div id="level-grid" class="level-grid"></div>
+        <button type="button" id="btn-close-level-select" class="sheet-btn">Close</button>
+      </div>
+    </div>
+
+    <div id="overlay-win" class="overlay overlay-hidden">
+      <div class="sheet sheet-center">
+        <div class="win-icon" aria-hidden="true">✓</div>
+        <h2 class="sheet-title">Level Completed!</h2>
+        <button type="button" id="btn-next" class="sheet-btn sheet-btn-primary">Continue</button>
+      </div>
+    </div>
+
+    <div id="overlay-fail" class="overlay overlay-hidden">
+      <div class="sheet sheet-center">
+        <h2 class="sheet-title">Out of Lives</h2>
+        <p class="sheet-sub">Study the arrow directions and try again.</p>
+        <button type="button" id="btn-retry" class="sheet-btn sheet-btn-primary">Try Again</button>
+        <button type="button" id="btn-fail-home" class="sheet-btn sheet-btn-muted">Main Menu</button>
+      </div>
+    </div>
+
+    <div id="overlay-restart" class="overlay overlay-hidden">
+      <div class="sheet sheet-center">
+        <h2 class="sheet-title">Restart?</h2>
+        <p class="sheet-sub">Progress on this level will be lost.</p>
+        <div class="sheet-row">
+          <button type="button" id="btn-restart-cancel" class="sheet-btn">Cancel</button>
+          <button type="button" id="btn-restart-confirm" class="sheet-btn sheet-btn-primary">
+            Restart
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

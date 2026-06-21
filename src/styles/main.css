@@ -1,0 +1,379 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  font-family: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #ffffff;
+  color: #5872eb;
+}
+
+#app {
+  height: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.screen-hidden {
+  display: none;
+}
+
+/* ── Menu screen ── */
+
+.menu-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  gap: 48px;
+}
+
+.logo-block {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-mark {
+  width: 32px;
+  height: 32px;
+  color: #5872eb;
+  flex-shrink: 0;
+}
+
+.logo-title {
+  font-size: 2.85rem;
+  font-weight: 800;
+  color: #5872eb;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.menu-level-picker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.menu-level-text {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #5872eb;
+  min-width: 90px;
+}
+
+.nav-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  color: #888;
+  box-shadow: 0 2px 12px rgba(88, 114, 235, 0.18);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.nav-circle:active {
+  transform: scale(0.94);
+  box-shadow: 0 1px 6px rgba(88, 114, 235, 0.12);
+}
+
+.menu-footer {
+  padding: 0 20px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn-play {
+  width: 100%;
+  padding: 18px;
+  border: none;
+  border-radius: 16px;
+  background: #5872eb;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(88, 114, 235, 0.35);
+  transition: transform 0.15s, background 0.15s;
+}
+
+.btn-play:active {
+  transform: scale(0.98);
+  background: #3d56c9;
+}
+
+.footer-pill {
+  width: 55%;
+  height: 28px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #eef1ff 0%, #e0e6ff 100%);
+}
+
+/* ── Game screen ── */
+
+.game-header {
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: start;
+  padding: 16px 16px 8px;
+  flex-shrink: 0;
+}
+
+.back-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  color: #5872eb;
+  box-shadow: 0 2px 10px rgba(88, 114, 235, 0.15);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s;
+}
+
+.back-btn:active {
+  transform: scale(0.92);
+}
+
+.game-header-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.level-label {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #5872eb;
+}
+
+.hearts {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.heart {
+  width: 18px;
+  height: 18px;
+  color: #ff4d4d;
+}
+
+.heart.empty {
+  color: #d8d8d8;
+}
+
+.header-spacer {
+  width: 44px;
+}
+
+.game-area {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  background: #ffffff;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.game-footer {
+  flex-shrink: 0;
+  padding: 12px 0 24px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ── Overlays ── */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 200;
+  padding: 16px;
+}
+
+.overlay-hidden {
+  display: none;
+}
+
+.overlay.sheet-center-wrap {
+  align-items: center;
+}
+
+.sheet {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 20px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 8px 40px rgba(88, 114, 235, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sheet-center {
+  align-items: center;
+  text-align: center;
+  padding: 28px 24px;
+}
+
+.sheet-wide {
+  max-height: 75vh;
+  overflow: hidden;
+}
+
+.sheet-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #5872eb;
+  margin-bottom: 4px;
+}
+
+.sheet-sub {
+  font-size: 0.95rem;
+  color: #888;
+  margin-bottom: 8px;
+}
+
+.sheet-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: #eef1ff;
+  color: #5872eb;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.sheet-btn:active {
+  transform: scale(0.98);
+}
+
+.sheet-btn-primary {
+  background: #5872eb;
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(88, 114, 235, 0.3);
+}
+
+.sheet-btn-muted {
+  background: transparent;
+  color: #aaa;
+  font-weight: 600;
+}
+
+.sheet-row {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.sheet-row .sheet-btn {
+  flex: 1;
+}
+
+.win-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #5872eb;
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 8px;
+  overflow-y: auto;
+  max-height: 45vh;
+  padding: 4px 0 12px;
+}
+
+.level-cell {
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 10px;
+  background: #eef1ff;
+  color: #5872eb;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+
+.level-cell.completed {
+  background: #5872eb;
+  color: #ffffff;
+}
+
+.level-cell.current {
+  outline: 2.5px solid #5872eb;
+  outline-offset: 1px;
+}
+
+.level-cell:active {
+  transform: scale(0.92);
+}
+
+@media (min-width: 768px) {
+  #app {
+    border-left: 1px solid #eef1ff;
+    border-right: 1px solid #eef1ff;
+    box-shadow: 0 0 60px rgba(88, 114, 235, 0.08);
+  }
+}
